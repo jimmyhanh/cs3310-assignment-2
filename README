@@ -1,0 +1,63 @@
+/**************************************************************/
+/* Hung Anh Ho                                                 */
+/* Login ID: 018189015                                         */
+/* CS 3310, Spring 2026                                        */
+/* CS3310 Program 2                                            */
+/* Anagram Finder                                              */
+/**************************************************************/
+===========================================================================
+
+FILES
+-----
+  Assignment2.java  - Main source file
+  README            - This file
+  WRITEUP           - Algorithm analysis
+===========================================================================
+
+How to run and compile the zip code
+
+Extract cs3310_assignment1.zip
+Open using "eclipse-workspace"
+Drag any text files to test into the cs3310 assignment 2 folder
+Compile and run the code using the green start button or Ctrl + F11
+
+Menu:
+Enter the your option: 
+	 1.Test a file
+	 2.Exit 
+
+	Enter your option: 
+
+Enter "1" for Test file and "2" for exit
+
+Enter a file name (words.txt): "Enter the exact input file name like in the example"
+
+Drag any additional text files to test into the cs3310 assignment because it is looped until exit
+
+===========================================================================
+SAMPLE OUTPUT (using words.txt)
+---------------------------------------
+
+  CS3310 Program 2: Anagram Finder by Hung Anh Ho (3-23-2026)
+  =====...=====
+
+  File loaded: requirements/words.txt
+  
+  =====================================================================
+	Total words read: 99171
+	Total anagram sets found: 17422
+	Largest anagram set (11 words): Leta's, Stael, Tesla, least, slate, stale, steal, tale's, tales, teal's, teals
+
+	=============================================================================================================================
+
+	Output written to "output.txt".
+
+
+	...Press Enter to continue...
+
+===========================================================================
+NOTES
+-----
+- The word file must have exactly one word per line.
+- Anagram detection is case-insensitive ("Elvis" and "lives" match).
+- Only sets with two or more words are printed.

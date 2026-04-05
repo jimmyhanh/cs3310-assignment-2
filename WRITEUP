@@ -1,0 +1,98 @@
+CS3310 Program 2 - Anagram Finder
+Author : Hung Anh Ho
+Date   : 3-23-2026
+===========================================================================
+
+ALGORITHM DESCRIPTION
+---------------------
+The program uses the PRESORTING technique to detect anagram groups
+efficiently.  The four main steps are:
+
+  Step 1 – Read words from the file.
+           Each non-empty line is trimmed and stored in an ArrayList.
+           Time cost: Theta(n)  where n = number of words.
+
+  Step 2 – Compute a canonical key for each word  (ComputeKey method).
+           a. Convert the word to lowercase.               Theta(k)
+           b. Strip all non-alphabetic characters with
+              replaceAll("[^a-z]", "").                     Theta(k)
+           c. Sort the remaining characters alphabetically
+              using Arrays.sort (dual-pivot quicksort).     Theta(k log k)
+           Two words are anagrams if and only if they
+           produce the exact same key.
+           Example:
+             "eat"  -> lower -> "eat"  -> strip -> "eat"  -> sort -> "aet"
+             "Tea"  -> lower -> "tea"  -> strip -> "tea"  -> sort -> "aet" (match!)
+             "Elvis"-> lower -> "elvis"-> strip -> "elvis"-> sort -> "eilsv"
+             "lives"-> lower -> "lives"-> strip -> "lives"-> sort -> "eilsv" (match!)
+
+  Step 3 – Insert (key, word) pairs into a HashMap  (FindAnagrams method).
+           Each key maps to an ArrayList of original words that share it.
+           If no list exists for a key yet, a new one is created.
+           HashMap put/get cost per word (hashing a length-k key): Theta(k)
+           Total for n words: Theta(n * k log k)  (sort dominates)
+
+  Step 4 – Sort and print every group with two or more members
+           (PrintAnagrams method).
+           Groups are sorted case-insensitively by their first word so
+           output is deterministic.  Sorting g groups costs
+           Theta(g log g) comparisons, each O(k), giving Theta(g * k log g).
+           Since g <= n, this is O(n * k log n).
+           Printing all words across all groups: Theta(n)
+
+  Step 5 – Find the largest anagram group with a single linear scan
+           over the HashMap values.
+           Time cost: Theta(n)
+
+===========================================================================
+
+(a) WORST-CASE RUNNING TIME in Theta-notation
+----------------------------------------------
+Let:
+  n = number of words in the input file
+  k = length of the longest word in the file
+  g = number of distinct canonical keys (g <= n)
+
+Per-step costs:
+
+  Step 1  Reading n words:                           Theta(n)
+  Step 2  ComputeKey for each of the n words:        Theta(n * k log k)
+  Step 3  HashMap insertions (n words, key length k):Theta(n * k)
+  Step 4  Sorting g groups + printing:               O(n * k log n)
+  Step 5  Largest-group scan:                        Theta(n)
+
+The dominant term is Step 2: sorting k characters for each of the n
+words costs Theta(n * k log k).  Step 4 is O(n * k log n); since
+log n >= log k for any realistic input, Step 4 is at most O(n * k log n),
+but it is still dominated by or equal in order to the Step 2 term.
+
+Overall worst-case running time:  Theta(n * k log k)
+
+Simplification:
+  In practice, English word length k is bounded by a small constant
+  (the longest word in words.txt has fewer than 30 characters).
+  Treating k as a constant, the running time simplifies to:
+
+        Theta(n log n)   [if the output-sort Step 4 is included]
+        Theta(n)         [if k is treated as constant AND log n ~ constant]
+
+  For all practical purposes with a fixed alphabet, the complexity is
+  linear in n:  Theta(n).
+
+JUSTIFICATION
+-------------
+The dominant cost is Step 2 (ComputeKey): for each of the n words we
+sort its k characters in Theta(k log k) time, giving Theta(n * k log k)
+total.  The HashMap operations in Step 3 are Theta(k) per word on
+average (hashing a length-k string), contributing Theta(n * k), which
+is dominated by the sorting term.  Sorting the output groups in Step 4
+adds at most O(n * k log n), which is comparable but does not change the
+overall order.  Reading (Step 1) and the largest-group scan (Step 5) are
+both Theta(n).
+
+Comparison with naive approach:
+  A brute-force pairwise comparison of all word pairs would require
+  Theta(n^2 * k) time.  The presorting approach reduces this to
+  Theta(n * k log k) — a significant improvement for large n.
+
+===========================================================================
